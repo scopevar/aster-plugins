@@ -1,0 +1,26 @@
+{
+  "sdk": 1,
+  "version": "1.0.0",
+  "id": "newapi",
+  "name": "New API",
+  "description": "中转站账号与分组",
+  "kind": "gateway",
+  "account": "username",
+  "login": "/api/user/login",
+  "success": "success",
+  "userHeader": "New-Api-User",
+  "profile": "/api/user/self",
+  "balance": "quota",
+  "groups": {
+    "path": "/api/user/self/groups",
+    "shape": "map",
+    "rate": "ratio"
+  },
+  "create": {
+    "path": "/api/token/",
+    "mode": "lookup",
+    "search": "/api/token/search",
+    "suffix": "/key",
+    "prefix": "sk-"
+  }
+}

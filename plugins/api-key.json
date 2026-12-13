@@ -1,0 +1,9 @@
+{
+  "sdk": 1,
+  "version": "1.0.0",
+  "id": "api-key",
+  "name": "API Key",
+  "description": "自定义接口地址与密钥",
+  "kind": "key",
+  "api": "openai-completions"
+}

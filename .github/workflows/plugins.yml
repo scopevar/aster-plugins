@@ -1,0 +1,47 @@
+name: Connection plugins
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm test
+  gate:
+    name: PR gate
+    runs-on: ubuntu-24.04
+    needs: verify
+    if: always()
+    steps:
+      - run: test "${{ needs.verify.result }}" = success
+  publish:
+    needs: gate
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    environment: release
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    concurrency: plugin-release
+    env:
+      RELEASE_TAG: plugins-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: node build.mjs
+        env:
+          PLUGIN_SIGNING_KEY: ${{ secrets.PLUGIN_SIGNING_KEY }}
+      - run: gh release create "$RELEASE_TAG" dist/*.json --target "$GITHUB_SHA" --latest --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

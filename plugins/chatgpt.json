@@ -1,0 +1,14 @@
+{
+  "sdk": 1,
+  "version": "1.0.0",
+  "id": "chatgpt",
+  "name": "ChatGPT",
+  "description": "使用 ChatGPT 订阅登录",
+  "kind": "oauth",
+  "provider": "openai",
+  "catalog": {
+    "id": "slug",
+    "name": "display_name",
+    "visibility": "list"
+  }
+}
