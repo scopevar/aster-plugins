@@ -1,0 +1,13 @@
+{
+  "name": "aster-plugins",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.3.4",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "zod": "4.6.6"
+  }
+}
