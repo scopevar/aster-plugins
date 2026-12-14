@@ -1,0 +1,12 @@
+{
+  "sdk": 2,
+  "version": "1.0.0",
+  "kind": "provider",
+  "api": "openai-completions",
+  "id": "local",
+  "name": "本地 OpenAI 兼容",
+  "group": "本地模型",
+  "description": "Ollama、LM Studio 等",
+  "modelHint": "本地已安装的模型 ID",
+  "exampleModel": "qwen3:8b"
+}

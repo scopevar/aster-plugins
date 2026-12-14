@@ -1,0 +1,11 @@
+{
+  "sdk": 2,
+  "version": "1.0.0",
+  "kind": "provider",
+  "api": "native",
+  "id": "openai",
+  "name": "OpenAI",
+  "group": "模型厂商",
+  "description": "api.openai.com",
+  "modelHint": "gpt-5.4"
+}

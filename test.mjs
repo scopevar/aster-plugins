@@ -29,14 +29,33 @@ test("registry pins each independently signed, versioned plugin", (t) => {
     assert.ok(
       !verify(
         null,
-        Buffer.from(JSON.stringify({ ...payload, sdk: 2 })),
+        Buffer.from(JSON.stringify({ ...payload, sdk: 3 })),
         publicKey,
         sig,
       ),
     );
     return payload;
   }
-  const registry = open("registry.json");
+  const legacy = open("registry.json");
+  assert.deepEqual(
+    legacy.plugins.map((p) => p.id),
+    ["api-key", "chatgpt", "newapi", "sub2api"],
+  );
+  const registry = open("registry-v2.json");
+  assert.equal(registry.sdk, 2);
+  for (const id of [
+    "typesafe",
+    "openrouter",
+    "local",
+    "openai",
+    "google",
+    "deepseek",
+    "groq",
+    "xai",
+    "mistral",
+    "anthropic",
+  ])
+    assert.ok(registry.plugins.some((p) => p.id === id));
   assert.equal(registry.tag, "plugins-1");
   for (const id of ["api-key", "chatgpt", "newapi", "sub2api"])
     assert.ok(registry.plugins.some((p) => p.id === id));
@@ -47,7 +66,19 @@ test("registry pins each independently signed, versioned plugin", (t) => {
     assert.throws(() =>
       pluginSchema.parse({ ...plugin, script: "ignored.js" }),
     );
-    assert.throws(() => pluginSchema.parse({ ...plugin, sdk: 2 }));
+    assert.throws(() => pluginSchema.parse({ ...plugin, sdk: 3 }));
+    if (plugin.kind === "provider") {
+      assert.throws(() =>
+        pluginSchema.parse({ ...plugin, baseUrl: "https://other.site" }),
+      );
+      assert.throws(() => pluginSchema.parse({ ...plugin, api: "other" }));
+      assert.throws(() =>
+        pluginSchema.parse({ ...plugin, apiKeyEnv: "SECRET" }),
+      );
+      assert.throws(() => pluginSchema.parse({ ...plugin, sdk: 1 }));
+      if (["openrouter", "typesafe"].includes(id))
+        assert.equal(plugin.decisionModel, "jev-latest");
+    }
     if (plugin.kind === "gateway")
       for (const login of [
         "//other.site",

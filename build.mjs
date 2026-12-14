@@ -21,6 +21,7 @@ export function build(directory, out, tag, key) {
     writeFileSync(join(out, file), bytes);
     return createHash("sha256").update(bytes).digest("hex");
   }
+  const legacy = [];
   const plugins = readdirSync(directory)
     .filter((file) => file.endsWith(".json"))
     .sort()
@@ -30,10 +31,19 @@ export function build(directory, out, tag, key) {
       );
       const { id, version, name, description } = plugin;
       if (file !== id + ".json") throw Error("Incorrect filename: " + file);
+      if (plugin.sdk === 1) legacy.push(id);
       const sha256 = emit(id + "-" + version + ".json", plugin);
       return { id, version, name, description, sha256 };
     });
-  emit("registry.json", registrySchema.parse({ sdk: 1, tag, plugins }));
+  emit(
+    "registry.json",
+    registrySchema.parse({
+      sdk: 1,
+      tag,
+      plugins: plugins.filter((p) => legacy.includes(p.id)),
+    }),
+  );
+  emit("registry-v2.json", registrySchema.parse({ sdk: 2, tag, plugins }));
 }
 
 if (import.meta.main) {
