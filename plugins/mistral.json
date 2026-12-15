@@ -1,0 +1,11 @@
+{
+  "sdk": 2,
+  "version": "1.0.0",
+  "kind": "provider",
+  "api": "native",
+  "id": "mistral",
+  "name": "Mistral",
+  "group": "模型厂商",
+  "description": "api.mistral.ai",
+  "modelHint": "mistral-small-latest"
+}

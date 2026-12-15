@@ -1,0 +1,13 @@
+{
+  "sdk": 2,
+  "version": "1.0.0",
+  "kind": "provider",
+  "api": "native",
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "group": "第三方平台",
+  "description": "openrouter.ai",
+  "modelHint": "提供商/模型 ID",
+  "exampleModel": "openai/gpt-oss-120b",
+  "decisionModel": "jev-latest"
+}

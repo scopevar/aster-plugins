@@ -18,7 +18,33 @@ const base = z.strictObject({
   name: label.max(40),
   description: label.max(120),
 });
+// A provider selects host protocols. Manifests cannot supply URLs, headers,
+// credentials or arbitrary environment variable names.
+export const providerPluginSchema = base
+  .extend({
+    sdk: z.literal(2),
+    kind: z.literal("provider"),
+    id: pluginId.refine(
+      (id) => !["api-key", "chatgpt", "newapi", "sub2api"].includes(id),
+    ),
+    group: z.enum(["模型厂商", "第三方平台", "本地模型"]),
+    api: z.enum([
+      "native",
+      "openai-completions",
+      "openai-responses",
+      "anthropic-messages",
+      "google-generative-ai",
+      "systemone",
+    ]),
+    modelHint: label.max(160),
+    exampleModel: label.max(160).optional(),
+    decisionModel: label.max(160).optional(),
+  })
+  .refine((p) => p.api !== "systemone" || !!p.decisionModel);
+export type ProviderPlugin = z.infer<typeof providerPluginSchema>;
+
 export const pluginSchema = z.discriminatedUnion("kind", [
+  providerPluginSchema,
   base.extend({
     kind: z.literal("key"),
     id: z.literal("api-key"),
@@ -70,7 +96,7 @@ export const listingSchema = base.pick({
   version: true,
 });
 export const registrySchema = z.strictObject({
-  sdk: z.literal(1),
+  sdk: z.union([z.literal(1), z.literal(2)]),
   tag: z.string().regex(/^plugins-[0-9]{1,18}$/),
   plugins: z
     .array(listingSchema.extend({ sha256: z.string().regex(/^[a-f0-9]{64}$/) }))

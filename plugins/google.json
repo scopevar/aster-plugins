@@ -1,0 +1,11 @@
+{
+  "sdk": 2,
+  "version": "1.0.0",
+  "kind": "provider",
+  "api": "native",
+  "id": "google",
+  "name": "Google Gemini",
+  "group": "模型厂商",
+  "description": "generativelanguage.googleapis.com",
+  "modelHint": "gemini-3.8-flash"
+}

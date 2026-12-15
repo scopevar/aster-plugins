@@ -1,0 +1,12 @@
+{
+  "sdk": 2,
+  "version": "1.0.0",
+  "kind": "provider",
+  "id": "typesafe",
+  "name": "TypeSafe",
+  "description": "api.typesafe.ai",
+  "group": "模型厂商",
+  "api": "systemone",
+  "modelHint": "jev-latest",
+  "decisionModel": "jev-latest"
+}

@@ -1,0 +1,11 @@
+{
+  "sdk": 2,
+  "version": "1.0.0",
+  "kind": "provider",
+  "api": "native",
+  "id": "xai",
+  "name": "xAI",
+  "group": "模型厂商",
+  "description": "api.x.ai",
+  "modelHint": "grok-4.7"
+}

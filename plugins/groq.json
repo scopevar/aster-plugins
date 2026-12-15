@@ -1,0 +1,11 @@
+{
+  "sdk": 2,
+  "version": "1.0.0",
+  "kind": "provider",
+  "api": "native",
+  "id": "groq",
+  "name": "Groq",
+  "group": "第三方平台",
+  "description": "api.groq.com",
+  "modelHint": "openai/gpt-oss-120b"
+}

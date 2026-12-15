@@ -1,0 +1,11 @@
+{
+  "sdk": 2,
+  "version": "1.0.0",
+  "kind": "provider",
+  "api": "native",
+  "id": "deepseek",
+  "name": "DeepSeek",
+  "group": "模型厂商",
+  "description": "api.deepseek.com",
+  "modelHint": "deepseek-v4-pro"
+}

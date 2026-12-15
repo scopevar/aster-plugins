@@ -1,0 +1,11 @@
+{
+  "sdk": 2,
+  "version": "1.0.0",
+  "kind": "provider",
+  "api": "native",
+  "id": "anthropic",
+  "name": "Anthropic",
+  "group": "模型厂商",
+  "description": "api.anthropic.com",
+  "modelHint": "claude-sonnet-4-6"
+}
